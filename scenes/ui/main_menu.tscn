@@ -1,0 +1,676 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/offline_reward_entry.tscn" id="2_offline"]
+[ext_resource type="Texture2D" path="res://assets/ui/upgrades/upgrade_crit.png" id="3_crit"]
+[ext_resource type="Texture2D" path="res://assets/ui/upgrades/upgrade_attack.png" id="4_attack"]
+[ext_resource type="Texture2D" path="res://assets/ui/upgrades/upgrade_hp.png" id="5_hp"]
+[ext_resource type="Script" path="res://scripts/ui/CutCornerButton.gd" id="6_cut"]
+[ext_resource type="Script" path="res://scripts/ui/CutCornerPanel.gd" id="8_cut_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/currency/coin.png" id="9_coin"]
+[ext_resource type="Texture2D" path="res://assets/ui/currency/diamond.png" id="10_diamond"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu_icons/change_spinner.png" id="11_change_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu_icons/rune_loadout.png" id="12_rune_icon"]
+[ext_resource type="Shader" path="res://assets/shader/upgrade_panel_glow.gdshader" id="13_panel_glow_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crit_glow"]
+shader = ExtResource("13_panel_glow_shader")
+shader_parameter/glow_color = Color(1, 0.48, 0.08, 1)
+shader_parameter/glow_strength = 0.36
+shader_parameter/glow_alpha = 0.03
+shader_parameter/glow_radius = 0.60
+shader_parameter/cut_size = 0.036
+shader_parameter/glow_center = Vector2(0.5, 0.25)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_attack_glow"]
+shader = ExtResource("13_panel_glow_shader")
+shader_parameter/glow_color = Color(0.12, 0.72, 1, 1)
+shader_parameter/glow_strength = 0.36
+shader_parameter/glow_alpha = 0.03
+shader_parameter/glow_radius = 0.60
+shader_parameter/cut_size = 0.036
+shader_parameter/glow_center = Vector2(0.5, 0.25)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hp_glow"]
+shader = ExtResource("13_panel_glow_shader")
+shader_parameter/glow_color = Color(0.36, 0.95, 0.26, 1)
+shader_parameter/glow_strength = 0.36
+shader_parameter/glow_alpha = 0.03
+shader_parameter/glow_radius = 0.60
+shader_parameter/cut_size = 0.036
+shader_parameter/glow_center = Vector2(0.5, 0.25)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="TopBar" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 26.0
+offset_right = -32.0
+offset_bottom = 86.0
+grow_horizontal = 2
+
+[node name="TopRow" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopSpacer" type="Control" parent="TopBar/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CurrencyRow" type="HBoxContainer" parent="TopBar/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="CoinPill" type="PanelContainer" parent="TopBar/TopRow/CurrencyRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(248, 50)
+layout_mode = 2
+script = ExtResource("8_cut_panel")
+fill_color = Color(0.025, 0.065, 0.085, 0.78)
+border_color = Color(0.46, 0.72, 0.82, 0.70)
+cut_size = 8.0
+border_width = 0.5
+content_margin_left = 18.0
+content_margin_right = 18.0
+
+[node name="CoinContent" type="HBoxContainer" parent="TopBar/TopRow/CurrencyRow/CoinPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="TopBar/TopRow/CurrencyRow/CoinPill/CoinContent"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinNameLabel" type="Label" parent="TopBar/TopRow/CurrencyRow/CoinPill/CoinContent"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "金币"
+vertical_alignment = 1
+
+[node name="CoinLabel" type="Label" parent="TopBar/TopRow/CurrencyRow/CoinPill/CoinContent"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.86, 0.2, 1)
+theme_override_font_sizes/font_size = 23
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CurrencySpacer" type="Control" parent="TopBar/TopRow/CurrencyRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="DiamondPill" type="PanelContainer" parent="TopBar/TopRow/CurrencyRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(248, 50)
+layout_mode = 2
+script = ExtResource("8_cut_panel")
+fill_color = Color(0.025, 0.065, 0.085, 0.78)
+border_color = Color(0.46, 0.72, 0.82, 0.70)
+cut_size = 8.0
+border_width = 0.5
+content_margin_left = 18.0
+content_margin_right = 18.0
+
+[node name="DiamondContent" type="HBoxContainer" parent="TopBar/TopRow/CurrencyRow/DiamondPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="DiamondIcon" type="TextureRect" parent="TopBar/TopRow/CurrencyRow/DiamondPill/DiamondContent"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_diamond")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DiamondNameLabel" type="Label" parent="TopBar/TopRow/CurrencyRow/DiamondPill/DiamondContent"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "钻石"
+vertical_alignment = 1
+
+[node name="DiamondLabel" type="Label" parent="TopBar/TopRow/CurrencyRow/DiamondPill/DiamondContent"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.46, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 23
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BottomPanel" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -660.0
+offset_right = -28.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MenuStack" type="VBoxContainer" parent="BottomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="UpgradeRow" type="HBoxContainer" parent="BottomPanel/MenuStack"]
+custom_minimum_size = Vector2(0, 306)
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="CritButton" type="Button" parent="BottomPanel/MenuStack/UpgradeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 296)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = ""
+script = ExtResource("6_cut")
+border_color = Color(1, 0.48, 0.08, 0.86)
+cut_size = 10.0
+
+[node name="PanelGlow" type="ColorRect" parent="BottomPanel/MenuStack/UpgradeRow/CritButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_crit_glow")
+color = Color(1, 1, 1, 1)
+
+[node name="Content" type="VBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/CritButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content"]
+custom_minimum_size = Vector2(0, 158)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_crit")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.58, 0.12, 1)
+theme_override_font_sizes/font_size = 23
+text = "暴击"
+horizontal_alignment = 1
+
+[node name="Level" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Lv.1"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "当前值  5%"
+horizontal_alignment = 1
+
+[node name="ValueCostSpacer" type="Control" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Cost" type="PanelContainer" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("8_cut_panel")
+border_color = Color(1, 0.48, 0.08, 0.9)
+cut_size = 6.0
+border_width = 0.45
+
+[node name="CostStack" type="VBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content/Cost"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="UpgradeText" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content/Cost/CostStack"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
+theme_override_font_sizes/font_size = 16
+text = "升级"
+horizontal_alignment = 1
+
+[node name="PriceRow" type="HBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content/Cost/CostStack"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="CostIcon" type="TextureRect" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content/Cost/CostStack/PriceRow"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CostAmount" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content/Cost/CostStack/PriceRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
+theme_override_font_sizes/font_size = 16
+text = "50"
+
+[node name="BottomLiftSpacer" type="Control" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AttackButton" type="Button" parent="BottomPanel/MenuStack/UpgradeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 296)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = ""
+script = ExtResource("6_cut")
+border_color = Color(0.12, 0.72, 1, 0.86)
+cut_size = 10.0
+
+[node name="PanelGlow" type="ColorRect" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_attack_glow")
+color = Color(1, 1, 1, 1)
+
+[node name="Content" type="VBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content"]
+custom_minimum_size = Vector2(0, 158)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_attack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.28, 0.82, 1, 1)
+theme_override_font_sizes/font_size = 23
+text = "攻击"
+horizontal_alignment = 1
+
+[node name="Level" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Lv.1"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "当前值  1.00"
+horizontal_alignment = 1
+
+[node name="ValueCostSpacer" type="Control" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Cost" type="PanelContainer" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("8_cut_panel")
+border_color = Color(0.12, 0.72, 1, 0.9)
+cut_size = 6.0
+border_width = 0.45
+
+[node name="CostStack" type="VBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content/Cost"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="UpgradeText" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content/Cost/CostStack"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
+theme_override_font_sizes/font_size = 16
+text = "升级"
+horizontal_alignment = 1
+
+[node name="PriceRow" type="HBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content/Cost/CostStack"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="CostIcon" type="TextureRect" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content/Cost/CostStack/PriceRow"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CostAmount" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content/Cost/CostStack/PriceRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
+theme_override_font_sizes/font_size = 16
+text = "50"
+
+[node name="BottomLiftSpacer" type="Control" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HpButton" type="Button" parent="BottomPanel/MenuStack/UpgradeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 296)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = ""
+script = ExtResource("6_cut")
+border_color = Color(0.36, 0.95, 0.26, 0.86)
+cut_size = 10.0
+
+[node name="PanelGlow" type="ColorRect" parent="BottomPanel/MenuStack/UpgradeRow/HpButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_hp_glow")
+color = Color(1, 1, 1, 1)
+
+[node name="Content" type="VBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/HpButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content"]
+custom_minimum_size = Vector2(0, 158)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_hp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.44, 1, 0.34, 1)
+theme_override_font_sizes/font_size = 23
+text = "血量"
+horizontal_alignment = 1
+
+[node name="Level" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Lv.1"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "当前值  52"
+horizontal_alignment = 1
+
+[node name="ValueCostSpacer" type="Control" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Cost" type="PanelContainer" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("8_cut_panel")
+border_color = Color(0.36, 0.95, 0.26, 0.9)
+cut_size = 6.0
+border_width = 0.45
+
+[node name="CostStack" type="VBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content/Cost"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="UpgradeText" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content/Cost/CostStack"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
+theme_override_font_sizes/font_size = 16
+text = "升级"
+horizontal_alignment = 1
+
+[node name="PriceRow" type="HBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content/Cost/CostStack"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="CostIcon" type="TextureRect" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content/Cost/CostStack/PriceRow"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CostAmount" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content/Cost/CostStack/PriceRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
+theme_override_font_sizes/font_size = 16
+text = "50"
+
+[node name="BottomLiftSpacer" type="Control" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StartButton" type="Button" parent="BottomPanel/MenuStack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.10, 0.02, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.07, 0.01, 1)
+theme_override_colors/font_pressed_color = Color(0.08, 0.04, 0.0, 1)
+theme_override_font_sizes/font_size = 34
+text = "开始挑战"
+script = ExtResource("6_cut")
+fill_color = Color(0.16, 0.10, 0.02, 0.98)
+border_color = Color(1, 0.78, 0.12, 0.96)
+hover_fill_color = Color(0.22, 0.14, 0.02, 1)
+pressed_fill_color = Color(0.12, 0.07, 0.01, 1)
+cut_size = 15.0
+border_width = 0.55
+inner_inset = 8.0
+inner_fill_color = Color(0.96, 0.68, 0.07, 1)
+inner_hover_fill_color = Color(1, 0.76, 0.12, 1)
+inner_pressed_fill_color = Color(0.86, 0.56, 0.04, 1)
+inner_border_color = Color(1, 0.92, 0.35, 0.85)
+inner_border_width = 0.45
+
+[node name="OfflineRewardEntry" parent="BottomPanel/MenuStack" instance=ExtResource("2_offline")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SecondaryRow" type="HBoxContainer" parent="BottomPanel/MenuStack"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ShopButton" type="Button" parent="BottomPanel/MenuStack/SecondaryRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = ""
+script = ExtResource("6_cut")
+fill_color = Color(0.025, 0.065, 0.085, 0.78)
+border_color = Color(0.46, 0.72, 0.82, 0.72)
+hover_fill_color = Color(0.035, 0.085, 0.110, 0.84)
+pressed_fill_color = Color(0.020, 0.050, 0.065, 0.88)
+cut_size = 10.0
+
+[node name="Content" type="HBoxContainer" parent="BottomPanel/MenuStack/SecondaryRow/ShopButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="BottomPanel/MenuStack/SecondaryRow/ShopButton/Content"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_change_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="BottomPanel/MenuStack/SecondaryRow/ShopButton/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 27
+text = "更换陀螺"
+vertical_alignment = 1
+
+[node name="RuneButton" type="Button" parent="BottomPanel/MenuStack/SecondaryRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = ""
+script = ExtResource("6_cut")
+fill_color = Color(0.025, 0.065, 0.085, 0.78)
+border_color = Color(0.46, 0.72, 0.82, 0.72)
+hover_fill_color = Color(0.035, 0.085, 0.110, 0.84)
+pressed_fill_color = Color(0.020, 0.050, 0.065, 0.88)
+cut_size = 10.0
+
+[node name="Content" type="HBoxContainer" parent="BottomPanel/MenuStack/SecondaryRow/RuneButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="BottomPanel/MenuStack/SecondaryRow/RuneButton/Content"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("12_rune_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="BottomPanel/MenuStack/SecondaryRow/RuneButton/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 27
+text = "符文装配"
+vertical_alignment = 1

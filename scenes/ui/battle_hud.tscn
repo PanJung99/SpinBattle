@@ -1,0 +1,157 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/BattleHud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/CutCornerButton.gd" id="2_cut_button"]
+[ext_resource type="Script" path="res://scripts/ui/CutCornerPanel.gd" id="3_cut_panel"]
+
+[node name="BattleHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hud")
+
+[node name="LevelLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 260.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 34
+text = "第 1 关"
+
+[node name="PauseButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -94.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 82.0
+grow_horizontal = 0
+text = "II"
+script = ExtResource("2_cut_button")
+cut_size = 8.0
+
+[node name="HintLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 938.0
+offset_bottom = 982.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 0.86)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PausePanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(500, 330)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -165.0
+offset_right = 250.0
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_cut_panel")
+
+[node name="PauseBox" type="VBoxContainer" parent="PausePanel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="PausePanel/PauseBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "暂停"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="PausePanel/PauseBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "继续"
+script = ExtResource("2_cut_button")
+cut_size = 8.0
+
+[node name="RestartButton" type="Button" parent="PausePanel/PauseBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "重新开始"
+script = ExtResource("2_cut_button")
+cut_size = 8.0
+
+[node name="PauseMenuButton" type="Button" parent="PausePanel/PauseBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "主菜单"
+script = ExtResource("2_cut_button")
+cut_size = 8.0
+
+[node name="ResultPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(500, 260)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -130.0
+offset_right = 250.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_cut_panel")
+
+[node name="ResultBox" type="VBoxContainer" parent="ResultPanel"]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="ResultLabel" type="Label" parent="ResultPanel/ResultBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+horizontal_alignment = 1
+
+[node name="ResultButtons" type="HBoxContainer" parent="ResultPanel/ResultBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="ResultPrimaryButton" type="Button" parent="ResultPanel/ResultBox/ResultButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+script = ExtResource("2_cut_button")
+cut_size = 8.0
+
+[node name="ResultMenuButton" type="Button" parent="ResultPanel/ResultBox/ResultButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "主菜单"
+script = ExtResource("2_cut_button")
+cut_size = 8.0

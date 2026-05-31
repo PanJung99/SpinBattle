@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cp4h7ltv6hhfm"
+path="res://.godot/imported/Coins_Few_08.mp3-21a3198bd655166532cc9b46b5f591e2.mp3str"
+
+[deps]
+
+source_file="res://original/Coins Sound Library/Mp3/Coins_Few/Coins_Few_08.mp3"
+dest_files=["res://.godot/imported/Coins_Few_08.mp3-21a3198bd655166532cc9b46b5f591e2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

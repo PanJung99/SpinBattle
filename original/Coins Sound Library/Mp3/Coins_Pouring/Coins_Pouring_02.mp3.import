@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dujebijfjr6tv"
+path="res://.godot/imported/Coins_Pouring_02.mp3-dbd75aab2a91752d046d375c0213b47d.mp3str"
+
+[deps]
+
+source_file="res://original/Coins Sound Library/Mp3/Coins_Pouring/Coins_Pouring_02.mp3"
+dest_files=["res://.godot/imported/Coins_Pouring_02.mp3-dbd75aab2a91752d046d375c0213b47d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

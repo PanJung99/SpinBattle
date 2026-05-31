@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dina2ffboi7g0"
+path="res://.godot/imported/Coins_Single_33.mp3-449e1a914e183cc68aed188774e7f3d5.mp3str"
+
+[deps]
+
+source_file="res://original/Coins Sound Library/Mp3/Coins_Single/Coins_Single_33.mp3"
+dest_files=["res://.godot/imported/Coins_Single_33.mp3-449e1a914e183cc68aed188774e7f3d5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

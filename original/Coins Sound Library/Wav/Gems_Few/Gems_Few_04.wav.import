@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://br8m585tc0oyo"
+path="res://.godot/imported/Gems_Few_04.wav-a0478c3b439c43b14086473d1bec5321.sample"
+
+[deps]
+
+source_file="res://original/Coins Sound Library/Wav/Gems_Few/Gems_Few_04.wav"
+dest_files=["res://.godot/imported/Gems_Few_04.wav-a0478c3b439c43b14086473d1bec5321.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

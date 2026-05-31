@@ -1,0 +1,131 @@
+[
+  {
+    "enemies": [
+      {"spinner": "enemy_light", "name": "训练者", "angle": -1.57, "distance": 0.44}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_light", "angle": -1.9, "distance": 0.46},
+      {"spinner": "enemy_balanced", "name": "铁牙", "angle": -1.24, "distance": 0.46}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_balanced", "name": "钢刺", "angle": -1.82, "distance": 0.48},
+      {"spinner": "enemy_light", "name": "快刀", "angle": -1.32, "distance": 0.44}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_light", "name": "挑战者 04", "angle": -2.05, "distance": 0.46},
+      {"spinner": "enemy_balanced", "name": "挑战者 05", "angle": -1.57, "distance": 0.48},
+      {"spinner": "enemy_light", "name": "挑战者 06", "angle": -1.09, "distance": 0.46}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_boss", "name": "重甲 Boss", "angle": -1.57, "distance": 0.43}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_balanced", "name": "回旋", "angle": -1.92, "distance": 0.48},
+      {"spinner": "enemy_light", "name": "突击", "angle": -1.22, "distance": 0.46}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_heavy", "angle": -1.9, "distance": 0.42},
+      {"spinner": "enemy_light", "name": "流星", "angle": -1.24, "distance": 0.50}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_light", "name": "挑战者 08A", "angle": -2.06, "distance": 0.48},
+      {"spinner": "enemy_balanced", "name": "挑战者 08B", "angle": -1.57, "distance": 0.46},
+      {"spinner": "enemy_light", "name": "挑战者 08C", "angle": -1.08, "distance": 0.48}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_balanced", "name": "双刃", "angle": -1.9, "distance": 0.48},
+      {"spinner": "enemy_heavy", "name": "磐石", "angle": -1.24, "distance": 0.42}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_boss", "name": "终局 Boss", "angle": -1.57, "distance": 0.40},
+      {"spinner": "enemy_balanced", "name": "护卫", "angle": -2.05, "distance": 0.50},
+      {"spinner": "enemy_balanced", "name": "护卫", "angle": -1.09, "distance": 0.50}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_light", "name": "迅刃", "angle": -1.9, "distance": 0.50},
+      {"spinner": "enemy_balanced", "name": "硬壳", "angle": -1.24, "distance": 0.44}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_heavy", "name": "铁卫", "angle": -1.57, "distance": 0.42},
+      {"spinner": "enemy_light", "name": "追风", "angle": -1.05, "distance": 0.50}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_balanced", "name": "挑战者 13A", "angle": -2.06, "distance": 0.48},
+      {"spinner": "enemy_balanced", "name": "挑战者 13B", "angle": -1.57, "distance": 0.46},
+      {"spinner": "enemy_light", "name": "挑战者 13C", "angle": -1.08, "distance": 0.50}
+    ]
+  },
+  {
+    "enemies": [
+      {"spinner": "enemy_heavy", "name": "磐甲", "angle": -1.9, "distance": 0.42},
+      {"spinner": "enemy_balanced", "name": "裂牙", "angle": -1.24, "distance": 0.48}
+    ]
+  },
+  {
+    "arena_gap": {"angle": 0.25, "width": 0.54},
+    "enemies": [
+      {"spinner": "enemy_boss", "name": "破口 Boss", "angle": -1.57, "distance": 0.42}
+    ]
+  },
+  {
+    "arena_gap": {"angle": 2.4, "width": 0.56},
+    "enemies": [
+      {"spinner": "enemy_light", "name": "飞星", "angle": -1.9, "distance": 0.50},
+      {"spinner": "enemy_light", "name": "流火", "angle": -1.24, "distance": 0.50}
+    ]
+  },
+  {
+    "arena_gap": {"angle": -2.65, "width": 0.58},
+    "enemies": [
+      {"spinner": "enemy_heavy", "name": "锁壁", "angle": -1.57, "distance": 0.42},
+      {"spinner": "enemy_balanced", "name": "护卫", "angle": -1.05, "distance": 0.50}
+    ]
+  },
+  {
+    "arena_gap": {"angle": 1.15, "width": 0.60},
+    "enemies": [
+      {"spinner": "enemy_balanced", "name": "挑战者 18A", "angle": -2.05, "distance": 0.48},
+      {"spinner": "enemy_balanced", "name": "挑战者 18B", "angle": -1.57, "distance": 0.46},
+      {"spinner": "enemy_light", "name": "挑战者 18C", "angle": -1.09, "distance": 0.50}
+    ]
+  },
+  {
+    "arena_gap": {"angle": -0.2, "width": 0.62},
+    "enemies": [
+      {"spinner": "enemy_heavy", "name": "重门", "angle": -1.85, "distance": 0.42},
+      {"spinner": "enemy_heavy", "name": "铁轮", "angle": -1.29, "distance": 0.44}
+    ]
+  },
+  {
+    "arena_gap": {"angle": -0.9, "width": 0.68},
+    "enemies": [
+      {"spinner": "enemy_boss", "name": "裂界 Boss", "angle": -1.57, "distance": 0.40},
+      {"spinner": "enemy_balanced", "name": "护卫", "angle": -2.05, "distance": 0.50},
+      {"spinner": "enemy_balanced", "name": "护卫", "angle": -1.09, "distance": 0.50}
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://blruokxg04svd"
+path="res://.godot/imported/Gems_Few_02.mp3-2c056582706e7ddc0379107be52c8d03.mp3str"
+
+[deps]
+
+source_file="res://original/Coins Sound Library/Mp3/Gems_Few/Gems_Few_02.mp3"
+dest_files=["res://.godot/imported/Gems_Few_02.mp3-2c056582706e7ddc0379107be52c8d03.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

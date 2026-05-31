@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bh6thbdsne60t"
+path="res://.godot/imported/sword.9.ogg-23866f21c56dc2af89289f33f6acc0b2.oggvorbisstr"
+
+[deps]
+
+source_file="res://original/sword_-_starninjas/sword - StarNinjas/sword.9.ogg"
+dest_files=["res://.godot/imported/sword.9.ogg-23866f21c56dc2af89289f33f6acc0b2.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cql5yf81dlini"
+path="res://.godot/imported/Coins_Few_15.mp3-5d3a531b1105df7e5a3bf302863cbb50.mp3str"
+
+[deps]
+
+source_file="res://original/Coins Sound Library/Mp3/Coins_Few/Coins_Few_15.mp3"
+dest_files=["res://.godot/imported/Coins_Few_15.mp3-5d3a531b1105df7e5a3bf302863cbb50.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

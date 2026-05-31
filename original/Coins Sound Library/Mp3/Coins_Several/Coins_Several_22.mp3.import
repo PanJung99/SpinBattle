@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dfog46nqg22qb"
+path="res://.godot/imported/Coins_Several_22.mp3-aa9def7262b6840d17223a062d09b013.mp3str"
+
+[deps]
+
+source_file="res://original/Coins Sound Library/Mp3/Coins_Several/Coins_Several_22.mp3"
+dest_files=["res://.godot/imported/Coins_Several_22.mp3-aa9def7262b6840d17223a062d09b013.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

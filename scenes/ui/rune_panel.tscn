@@ -1,0 +1,106 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/RunePanel.gd" id="1_panel"]
+[ext_resource type="Script" path="res://scripts/ui/CutCornerPanel.gd" id="2_cut_panel"]
+[ext_resource type="Script" path="res://scripts/ui/CutCornerButton.gd" id="3_cut_button"]
+[ext_resource type="Script" path="res://scripts/ui/DragScrollContainer.gd" id="4_drag_scroll"]
+
+[node name="RunePanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_panel")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -430.0
+offset_right = 310.0
+offset_bottom = 430.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_cut_panel")
+fill_color = Color(0.02, 0.055, 0.07, 0.94)
+border_color = Color(0.18, 0.72, 1, 0.92)
+cut_size = 14.0
+border_width = 1.0
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+
+[node name="Root" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Panel/Root"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/Root/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 34
+text = "符文装配"
+
+[node name="HintLabel" type="Label" parent="Panel/Root/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 2
+text = "当前槽位 1"
+
+[node name="CloseButton" type="Button" parent="Panel/Root/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "关闭"
+script = ExtResource("3_cut_button")
+cut_size = 10.0
+border_width = 0.8
+
+[node name="SlotList" type="HBoxContainer" parent="Panel/Root"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SectionLabel" type="Label" parent="Panel/Root"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 1, 0.92)
+theme_override_font_sizes/font_size = 22
+text = "可用符文"
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Root"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+script = ExtResource("4_drag_scroll")
+
+[node name="RuneList" type="VBoxContainer" parent="Panel/Root/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_constants/separation = 12

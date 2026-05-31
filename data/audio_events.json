@@ -1,0 +1,211 @@
+[
+  {
+    "id": "bgm_menu",
+    "category": "music",
+    "priority": 1,
+    "streamPath": "",
+    "volumeDb": -8.0,
+    "pitchMin": 1.0,
+    "pitchMax": 1.0
+  },
+  {
+    "id": "bgm_battle",
+    "category": "music",
+    "priority": 1,
+    "streamPath": "",
+    "volumeDb": -8.0,
+    "pitchMin": 1.0,
+    "pitchMax": 1.0
+  },
+  {
+    "id": "amb_battle",
+    "category": "ambience",
+    "priority": 1,
+    "streamPath": "",
+    "volumeDb": -14.0,
+    "pitchMin": 1.0,
+    "pitchMax": 1.0
+  },
+  {
+    "id": "ui_button_click",
+    "category": "ui",
+    "priority": 0,
+    "streamPath": "res://assets/audio/sfx/switch33.ogg",
+    "volumeDb": 0.0,
+    "pitchMin": 1.20,
+    "pitchMax": 1.30
+  },
+  {
+    "id": "ui_panel_open",
+    "category": "ui",
+    "priority": 1,
+    "streamPath": "res://assets/audio/sfx/switch33.ogg",
+    "volumeDb": 0.0,
+    "pitchMin": 1.20,
+    "pitchMax": 1.30
+  },
+  {
+    "id": "ui_item_select",
+    "category": "ui",
+    "priority": 0,
+    "streamPath": "res://assets/audio/sfx/select_005.ogg",
+    "volumeDb": 0.0,
+    "pitchMin": 0.98,
+    "pitchMax": 1.02
+  },
+  {
+    "id": "run_start",
+    "category": "ui",
+    "priority": 1,
+    "streamPath": "",
+    "volumeDb": 0.0,
+    "pitchMin": 1.0,
+    "pitchMax": 1.0
+  },
+  {
+    "id": "spinner_launch",
+    "category": "combat",
+    "priority": 1,
+    "streamPath": "",
+    "volumeDb": -2.0,
+    "pitchMin": 0.96,
+    "pitchMax": 1.04
+  },
+  {
+    "id": "enemy_launch",
+    "category": "combat",
+    "priority": 1,
+    "streamPath": "",
+    "volumeDb": -4.0,
+    "pitchMin": 0.96,
+    "pitchMax": 1.04
+  },
+  {
+    "id": "spinner_collision",
+    "category": "combat",
+    "priority": 0,
+    "streamPath": "",
+    "streamPaths": [
+      "res://assets/audio/sfx/sword_clash.1.ogg",
+      "res://assets/audio/sfx/sword_clash.2.ogg",
+      "res://assets/audio/sfx/sword_clash.3.ogg",
+      "res://assets/audio/sfx/sword_clash.4.ogg",
+      "res://assets/audio/sfx/sword_clash.5.ogg",
+      "res://assets/audio/sfx/sword_clash.6.ogg",
+      "res://assets/audio/sfx/sword_clash.7.ogg",
+      "res://assets/audio/sfx/sword_clash.8.ogg"
+    ],
+    "volumeDb": -5.0,
+    "pitchMin": 0.92,
+    "pitchMax": 1.08
+  },
+  {
+    "id": "spinner_crit",
+    "category": "combat",
+    "priority": 2,
+    "streamPath": "",
+    "volumeDb": -2.0,
+    "pitchMin": 0.96,
+    "pitchMax": 1.04
+  },
+  {
+    "id": "spinner_eliminated",
+    "category": "combat",
+    "priority": 3,
+    "streamPath": "",
+    "volumeDb": -1.0,
+    "pitchMin": 0.94,
+    "pitchMax": 1.02
+  },
+  {
+    "id": "item_pickup",
+    "category": "pickup",
+    "priority": 1,
+    "streamPath": "res://assets/audio/sfx/maximize_002.ogg",
+    "volumeDb": -8.0,
+    "pitchMin": 0.96,
+    "pitchMax": 1.08
+  },
+  {
+    "id": "bumper_bounce",
+    "category": "combat",
+    "priority": 1,
+    "streamPath": "res://assets/audio/sfx/618961__hemplock__cute-bounce-jump.wav",
+    "volumeDb": -16.0,
+    "pitchMin": 1.06,
+    "pitchMax": 1.14
+  },
+  {
+    "id": "hard_surface_hit",
+    "category": "combat",
+    "priority": 1,
+    "streamPath": "res://assets/audio/sfx/footstep_wood_000.ogg",
+    "volumeDb": -1.0,
+    "pitchMin": 0.94,
+    "pitchMax": 1.06
+  },
+  {
+    "id": "coin_pickup",
+    "category": "pickup",
+    "priority": 1,
+    "streamPath": "",
+    "streamPaths": [
+      "res://assets/audio/sfx/Coins_Single_00.wav",
+      "res://assets/audio/sfx/Coins_Single_01.wav",
+      "res://assets/audio/sfx/Coins_Single_02.wav",
+      "res://assets/audio/sfx/Coins_Single_03.wav",
+      "res://assets/audio/sfx/Coins_Single_04.wav",
+      "res://assets/audio/sfx/Coins_Single_05.wav",
+      "res://assets/audio/sfx/Coins_Single_06.wav",
+      "res://assets/audio/sfx/Coins_Single_07.wav"
+    ],
+    "volumeDb": 5.0,
+    "pitchMin": 0.96,
+    "pitchMax": 1.08
+  },
+  {
+    "id": "upgrade_buy",
+    "category": "progression",
+    "priority": 1,
+    "streamPath": "",
+    "volumeDb": 0.0,
+    "pitchMin": 0.98,
+    "pitchMax": 1.02
+  },
+  {
+    "id": "reward_claim",
+    "category": "progression",
+    "priority": 1,
+    "streamPath": "",
+    "volumeDb": 0.0,
+    "pitchMin": 1.0,
+    "pitchMax": 1.0
+  },
+  {
+    "id": "level_win",
+    "category": "result",
+    "priority": 2,
+    "streamPath": "res://assets/audio/sfx/Well Done CCBY3.ogg",
+    "volumeDb": 0.0,
+    "pitchMin": 1.14,
+    "pitchMax": 1.14
+  },
+  {
+    "id": "level_lose",
+    "category": "result",
+    "priority": 2,
+    "streamPath": "res://assets/audio/sfx/losetrumpet.ogg",
+    "volumeDb": -10.0,
+    "pitchMin": 1.18,
+    "pitchMax": 1.18
+  },
+  {
+    "id": "pause_open",
+    "category": "ui",
+    "priority": 1,
+    "streamPath": "res://assets/audio/sfx/switch16.ogg",
+    "volumeDb": 0.0,
+    "pitchMin": 1.0,
+    "pitchMax": 1.0
+  }
+]

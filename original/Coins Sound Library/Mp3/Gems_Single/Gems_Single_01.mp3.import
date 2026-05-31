@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bru215vg54m82"
+path="res://.godot/imported/Gems_Single_01.mp3-bd5a73c3df80169299ab24fff33d9eac.mp3str"
+
+[deps]
+
+source_file="res://original/Coins Sound Library/Mp3/Gems_Single/Gems_Single_01.mp3"
+dest_files=["res://.godot/imported/Gems_Single_01.mp3-bd5a73c3df80169299ab24fff33d9eac.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

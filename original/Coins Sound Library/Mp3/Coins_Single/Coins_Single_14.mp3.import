@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dejb2ah5gouvy"
+path="res://.godot/imported/Coins_Single_14.mp3-7bdc0e8bf21324d0f1583971902b6b38.mp3str"
+
+[deps]
+
+source_file="res://original/Coins Sound Library/Mp3/Coins_Single/Coins_Single_14.mp3"
+dest_files=["res://.godot/imported/Coins_Single_14.mp3-7bdc0e8bf21324d0f1583971902b6b38.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

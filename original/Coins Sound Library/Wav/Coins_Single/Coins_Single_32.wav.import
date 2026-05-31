@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dm326rehg10r7"
+path="res://.godot/imported/Coins_Single_32.wav-9898d4d9e5255b322d8bfbd2694b803b.sample"
+
+[deps]
+
+source_file="res://original/Coins Sound Library/Wav/Coins_Single/Coins_Single_32.wav"
+dest_files=["res://.godot/imported/Coins_Single_32.wav-9898d4d9e5255b322d8bfbd2694b803b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

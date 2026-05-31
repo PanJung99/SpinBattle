@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dfdtcdvmbufsr"
+path="res://.godot/imported/Well Done CCBY3.ogg-78ec03bd69fb688c4b29be42fc039371.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Well Done CCBY3.ogg"
+dest_files=["res://.godot/imported/Well Done CCBY3.ogg-78ec03bd69fb688c4b29be42fc039371.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

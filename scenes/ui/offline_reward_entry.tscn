@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/OfflineRewardEntry.gd" id="1_entry"]
+
+[node name="OfflineRewardEntry" type="Button"]
+custom_minimum_size = Vector2(580, 64)
+theme_override_font_sizes/font_size = 24
+text = "挂机收益"
+script = ExtResource("1_entry")

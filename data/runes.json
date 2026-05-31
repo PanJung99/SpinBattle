@@ -1,0 +1,149 @@
+{
+  "rune_speed_common": {
+    "name": "疾风符文",
+    "description": "速度 +8%",
+    "quality": "普通",
+    "effects": {"speed_multiplier": 0.08},
+    "color": "#35a8ff"
+  },
+  "rune_speed_rare": {
+    "name": "疾风符文·稀有",
+    "description": "速度 +12%",
+    "quality": "稀有",
+    "effects": {"speed_multiplier": 0.12},
+    "color": "#35c8ff"
+  },
+  "rune_speed_epic": {
+    "name": "疾风符文·史诗",
+    "description": "速度 +16%",
+    "quality": "史诗",
+    "effects": {"speed_multiplier": 0.16},
+    "color": "#56e4ff"
+  },
+  "rune_attack_common": {
+    "name": "裂刃符文",
+    "description": "攻击 +10%",
+    "quality": "普通",
+    "effects": {"attack_multiplier": 0.10},
+    "color": "#ff4a4a"
+  },
+  "rune_attack_rare": {
+    "name": "裂刃符文·稀有",
+    "description": "攻击 +15%",
+    "quality": "稀有",
+    "effects": {"attack_multiplier": 0.15},
+    "color": "#ff6868"
+  },
+  "rune_attack_epic": {
+    "name": "裂刃符文·史诗",
+    "description": "攻击 +20%",
+    "quality": "史诗",
+    "effects": {"attack_multiplier": 0.20},
+    "color": "#ff8a8a"
+  },
+  "rune_hp_common": {
+    "name": "生命符文",
+    "description": "血量 +12%",
+    "quality": "普通",
+    "effects": {"hp_multiplier": 0.12},
+    "color": "#31e96c"
+  },
+  "rune_hp_rare": {
+    "name": "生命符文·稀有",
+    "description": "血量 +18%",
+    "quality": "稀有",
+    "effects": {"hp_multiplier": 0.18},
+    "color": "#5cff82"
+  },
+  "rune_hp_epic": {
+    "name": "生命符文·史诗",
+    "description": "血量 +25%",
+    "quality": "史诗",
+    "effects": {"hp_multiplier": 0.25},
+    "color": "#8dff9f"
+  },
+  "rune_heavy_common": {
+    "name": "重甲符文",
+    "description": "质量 +12%",
+    "quality": "普通",
+    "effects": {"mass_multiplier": 0.12},
+    "color": "#ffc533"
+  },
+  "rune_heavy_rare": {
+    "name": "重甲符文·稀有",
+    "description": "质量 +18%",
+    "quality": "稀有",
+    "effects": {"mass_multiplier": 0.18},
+    "color": "#ffd766"
+  },
+  "rune_heavy_epic": {
+    "name": "重甲符文·史诗",
+    "description": "质量 +25%",
+    "quality": "史诗",
+    "effects": {"mass_multiplier": 0.25},
+    "color": "#ffe58a"
+  },
+  "rune_tough_common": {
+    "name": "坚韧符文",
+    "description": "受到伤害 -8%",
+    "quality": "普通",
+    "effects": {"damage_reduction": 0.08},
+    "color": "#9fb2c8"
+  },
+  "rune_tough_rare": {
+    "name": "坚韧符文·稀有",
+    "description": "受到伤害 -12%",
+    "quality": "稀有",
+    "effects": {"damage_reduction": 0.12},
+    "color": "#b8cbe0"
+  },
+  "rune_tough_epic": {
+    "name": "坚韧符文·史诗",
+    "description": "受到伤害 -16%",
+    "quality": "史诗",
+    "effects": {"damage_reduction": 0.16},
+    "color": "#d6e6f7"
+  },
+  "rune_light_common": {
+    "name": "轻盈符文",
+    "description": "速度 +8%，质量 -8%",
+    "quality": "普通",
+    "effects": {"speed_multiplier": 0.08, "mass_multiplier": -0.08},
+    "color": "#7bc8ff"
+  },
+  "rune_light_rare": {
+    "name": "轻盈符文·稀有",
+    "description": "速度 +12%，质量 -12%",
+    "quality": "稀有",
+    "effects": {"speed_multiplier": 0.12, "mass_multiplier": -0.12},
+    "color": "#9bdaff"
+  },
+  "rune_light_epic": {
+    "name": "轻盈符文·史诗",
+    "description": "速度 +16%，质量 -16%",
+    "quality": "史诗",
+    "effects": {"speed_multiplier": 0.16, "mass_multiplier": -0.16},
+    "color": "#c0ecff"
+  },
+  "rune_rekindle": {
+    "name": "复燃符文",
+    "description": "每局首次致命伤保留 1 点血",
+    "quality": "机制",
+    "effects": {"revive_charges": 1},
+    "color": "#ff8a2a"
+  },
+  "rune_duel": {
+    "name": "决斗符文",
+    "description": "只剩 1 个敌人时攻击 +25%",
+    "quality": "机制",
+    "effects": {"duel_attack_multiplier": 0.25},
+    "color": "#ffdf4d"
+  },
+  "rune_shield": {
+    "name": "护盾符文",
+    "description": "每局抵消 1 次伤害",
+    "quality": "机制",
+    "effects": {"shield_charges": 1},
+    "color": "#58f0ff"
+  }
+}

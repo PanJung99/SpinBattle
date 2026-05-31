@@ -1,0 +1,96 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/SpinnerShop.gd" id="1_shop"]
+[ext_resource type="Script" path="res://scripts/ui/CutCornerPanel.gd" id="2_cut_panel"]
+[ext_resource type="Script" path="res://scripts/ui/CutCornerButton.gd" id="3_cut_button"]
+[ext_resource type="Script" path="res://scripts/ui/DragScrollContainer.gd" id="4_drag_scroll"]
+
+[node name="SpinnerShop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shop")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -312.0
+offset_top = -442.0
+offset_right = 312.0
+offset_bottom = 442.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_cut_panel")
+fill_color = Color(0.025, 0.065, 0.085, 0.92)
+border_color = Color(0.22, 0.72, 1, 0.86)
+cut_size = 14.0
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+
+[node name="Root" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Panel/Root"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/Root/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "陀螺商店"
+vertical_alignment = 1
+
+[node name="CoinsLabel" type="Label" parent="Panel/Root/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "金币 0"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Panel/Root/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "关闭"
+script = ExtResource("3_cut_button")
+fill_color = Color(0.025, 0.055, 0.075, 0.72)
+border_color = Color(0.30, 0.58, 0.68, 0.72)
+cut_size = 8.0
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Root"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+script = ExtResource("4_drag_scroll")
+
+[node name="ItemList" type="VBoxContainer" parent="Panel/Root/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_constants/separation = 10
