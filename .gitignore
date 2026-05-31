@@ -1,0 +1,38 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot 3 兼容
+/.import/
+
+# Godot UID 文件（运行时生成）
+*.uid
+*.gd.uid
+
+# 编译导出产物
+/export/
+/build/
+/out/
+/dist/
+*.exe
+*.zip
+*.apk
+*.pck
+*.web
+
+# 编辑器临时文件
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# IDE 配置
+.idea/
+.vscode/*.log
+.vscode/.cache
+
+# 日志 & 调试
+*.log
+debug_console.txt
+crash*.txt
