@@ -104,9 +104,15 @@
     "category": "combat",
     "priority": 2,
     "streamPath": "",
+    "streamPaths": [
+      "res://assets/audio/sfx/sword_clash.5.ogg",
+      "res://assets/audio/sfx/sword_clash.6.ogg",
+      "res://assets/audio/sfx/sword_clash.7.ogg",
+      "res://assets/audio/sfx/sword_clash.8.ogg"
+    ],
     "volumeDb": -2.0,
-    "pitchMin": 0.96,
-    "pitchMax": 1.04
+    "pitchMin": 1.06,
+    "pitchMax": 1.18
   },
   {
     "id": "spinner_eliminated",
@@ -118,11 +124,20 @@
     "pitchMax": 1.02
   },
   {
+    "id": "electro_surge",
+    "category": "combat",
+    "priority": 3,
+    "streamPath": "res://assets/audio/sfx/dragon-studio-lightning-strike-386161.mp3",
+    "volumeDb": -8.0,
+    "pitchMin": 0.96,
+    "pitchMax": 1.04
+  },
+  {
     "id": "item_pickup",
     "category": "pickup",
     "priority": 1,
     "streamPath": "res://assets/audio/sfx/maximize_002.ogg",
-    "volumeDb": -8.0,
+    "volumeDb": -14.0,
     "pitchMin": 0.96,
     "pitchMax": 1.08
   },
@@ -140,7 +155,7 @@
     "category": "combat",
     "priority": 1,
     "streamPath": "res://assets/audio/sfx/footstep_wood_000.ogg",
-    "volumeDb": -1.0,
+    "volumeDb": 2.0,
     "pitchMin": 0.94,
     "pitchMax": 1.06
   },

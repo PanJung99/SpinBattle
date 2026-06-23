@@ -5,6 +5,14 @@ signal unlock_requested(spinner_id: String)
 signal select_requested(spinner_id: String)
 
 const SHOP_ITEM_SCENE: PackedScene = preload("res://scenes/ui/spinner_shop_item.tscn")
+const SPINNER_DISPLAY_ORDER: Array[String] = [
+	"player_basic",
+	"player_speed",
+	"player_thunder",
+	"player_shadow",
+	"player_heavy",
+	"player_attack",
+]
 
 @onready var coins_label: Label = %CoinsLabel
 @onready var item_list: VBoxContainer = %ItemList
@@ -16,24 +24,26 @@ var selected_id: String = ""
 var current_coins: int = 0
 var current_diamonds: int = 0
 var ad_unlock_progress: Dictionary = {}
+var show_ad_entries := true
 
 
 func _ready() -> void:
-	close_button.pressed.connect(_on_close_pressed)
+	InputManager.bind_button_activation(close_button, Callable(self, "_on_close_pressed"))
 
 
-func configure(new_spinner_defs: Dictionary, new_owned_ids: Array[String], new_selected_id: String, coins: int, diamonds: int, new_ad_unlock_progress: Dictionary) -> void:
+func configure(new_spinner_defs: Dictionary, new_owned_ids: Array[String], new_selected_id: String, coins: int, diamonds: int, new_ad_unlock_progress: Dictionary, new_show_ad_entries: bool = true) -> void:
 	spinner_defs = new_spinner_defs
 	owned_ids = new_owned_ids
 	selected_id = new_selected_id
 	current_coins = coins
 	current_diamonds = diamonds
 	ad_unlock_progress = new_ad_unlock_progress
+	show_ad_entries = new_show_ad_entries
 	_render()
 
 
 func _render() -> void:
-	coins_label.text = "金币 %d  钻石 %d" % [current_coins, current_diamonds]
+	coins_label.text = tr("ui.shop_currencies") % [current_coins, current_diamonds]
 	for child: Node in item_list.get_children():
 		child.queue_free()
 
@@ -53,11 +63,21 @@ func _get_player_spinner_ids() -> Array[String]:
 		var spinner_id: String = str(key)
 		var def: Dictionary = spinner_defs[spinner_id]
 		if bool(def.get("shop_enabled", false)):
+			var unlock: Dictionary = def.get("unlock", {})
+			if not show_ad_entries and str(unlock.get("type", "")) == "ad":
+				continue
 			ids.append(spinner_id)
-	ids.sort()
-	if ids.has("player_basic"):
-		ids.erase("player_basic")
-		ids.insert(0, "player_basic")
+	ids.sort_custom(func(a: String, b: String) -> bool:
+		var index_a: int = SPINNER_DISPLAY_ORDER.find(a)
+		var index_b: int = SPINNER_DISPLAY_ORDER.find(b)
+		if index_a == -1:
+			index_a = SPINNER_DISPLAY_ORDER.size()
+		if index_b == -1:
+			index_b = SPINNER_DISPLAY_ORDER.size()
+		if index_a == index_b:
+			return a < b
+		return index_a < index_b
+	)
 	return ids
 
 

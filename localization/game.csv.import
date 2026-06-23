@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bu02t36b8y4eh"
+
+[deps]
+
+files=["res://localization/game.zh_CN.translation", "res://localization/game.en.translation"]
+
+source_file="res://localization/game.csv"
+dest_files=["res://localization/game.zh_CN.translation", "res://localization/game.en.translation"]
+
+[params]
+
+compress=true
+delimiter=0

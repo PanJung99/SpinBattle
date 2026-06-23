@@ -1,7 +1,7 @@
 extends CPUParticles2D
 
-const MIN_LIFETIME := 0.18
-const MAX_LIFETIME := 0.32
+const MIN_LIFETIME := 0.26
+const MAX_LIFETIME := 0.44
 const SPARK_TEXTURE_SIZE := Vector2i(6, 42)
 
 static var spark_texture: Texture2D = null
@@ -28,11 +28,11 @@ func setup(collision_position: Vector2, collision_normal: Vector2, strength: flo
 
 	direction = Vector2(normal.y, -normal.x)
 	spread = 82.0
-	initial_velocity_min = lerpf(105.0, 320.0, strength)
-	initial_velocity_max = lerpf(210.0, 560.0, strength) * (1.16 if is_crit else 1.0)
+	initial_velocity_min = lerpf(88.0, 250.0, strength)
+	initial_velocity_max = lerpf(172.0, 430.0, strength) * (1.16 if is_crit else 1.0)
 	gravity = Vector2(0.0, 380.0)
-	damping_min = 720.0
-	damping_max = 1160.0
+	damping_min = 560.0
+	damping_max = 920.0
 	angle_min = -6.0
 	angle_max = 6.0
 	angular_velocity_min = -10.0

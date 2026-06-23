@@ -16,23 +16,31 @@ var can_claim_reward := false
 
 
 func _ready() -> void:
-	claim_button.pressed.connect(_on_claim_pressed)
-	ad_claim_button.pressed.connect(_on_ad_claim_pressed)
-	close_button.pressed.connect(_on_close_pressed)
+	InputManager.bind_button_activation(claim_button, Callable(self, "_on_claim_pressed"))
+	InputManager.bind_button_activation(ad_claim_button, Callable(self, "_on_ad_claim_pressed"))
+	InputManager.bind_button_activation(close_button, Callable(self, "_on_close_pressed"))
 
 
-func configure(minutes: int, coins: int, diamonds: int, can_claim: bool = true) -> void:
+func configure(minutes: int, coins: int, diamonds: int, can_claim: bool = true, show_ad_entries: bool = true) -> void:
 	offline_minutes = minutes
 	reward_coins = coins
 	reward_diamonds = diamonds
 	can_claim_reward = can_claim
-	time_label.text = "挂机中 %s" % _format_minutes(offline_minutes)
+	time_label.text = tr("offline.time") % _format_minutes(offline_minutes)
 	if reward_diamonds > 0:
-		reward_label.text = "挂机收益  %d 金币\n额外获得  %d 钻石" % [reward_coins, reward_diamonds]
+		reward_label.text = "%s  %d %s\n%s  %d %s" % [
+			tr("offline.reward"),
+			reward_coins,
+			tr("ui.coin"),
+			tr("offline.extra_diamond"),
+			reward_diamonds,
+			tr("ui.diamond")
+		]
 	else:
-		reward_label.text = "挂机收益  %d 金币" % reward_coins
-	ad_claim_button.text = "看广告翻倍领取  %d 金币" % (reward_coins * 2)
-	claim_button.text = "领取" if can_claim_reward else "无法领取"
+		reward_label.text = "%s  %d %s" % [tr("offline.reward"), reward_coins, tr("ui.coin")]
+	ad_claim_button.text = "%s  %d %s" % [tr("offline.ad_double_claim"), reward_coins * 2, tr("ui.coin")]
+	ad_claim_button.visible = show_ad_entries
+	claim_button.text = tr("ui.claim") if can_claim_reward else tr("ui.cannot_claim")
 	claim_button.disabled = not can_claim_reward
 	ad_claim_button.disabled = not can_claim_reward or reward_coins <= 0
 
@@ -41,8 +49,8 @@ func _format_minutes(minutes: int) -> String:
 	var hours: int = minutes / 60
 	var remain_minutes: int = minutes % 60
 	if hours > 0:
-		return "%d 小时 %d 分钟" % [hours, remain_minutes]
-	return "%d 分钟" % remain_minutes
+		return tr("time.hours_minutes") % [hours, remain_minutes]
+	return tr("time.minutes") % remain_minutes
 
 
 func _on_claim_pressed() -> void:

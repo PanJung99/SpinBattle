@@ -1,8 +1,8 @@
 extends Node2D
 
 var amount: float = 0.0
-var velocity: Vector2 = Vector2(0, -72)
-var lifetime: float = 0.72
+var velocity: Vector2 = Vector2(0, -44)
+var lifetime: float = 1.08
 var age: float = 0.0
 var text_color: Color = Color(1.0, 0.25, 0.18)
 var custom_text: String = ""
@@ -20,7 +20,7 @@ func setup(damage_amount: float, start_position: Vector2, color: Color) -> void:
 func _process(delta: float) -> void:
 	age += delta
 	position += velocity * delta
-	velocity.y -= 32.0 * delta
+	velocity.y -= 18.0 * delta
 	if age >= lifetime:
 		queue_free()
 	queue_redraw()

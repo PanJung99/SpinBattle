@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/offline_reward_entry.tscn" id="2_offline"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/menu_icons/change_spinner.png" id="11_change_icon"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu_icons/rune_loadout.png" id="12_rune_icon"]
 [ext_resource type="Shader" path="res://assets/shader/upgrade_panel_glow.gdshader" id="13_panel_glow_shader"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/upgrade_card_frame_hollow_v1.png" id="14_upgrade_frame"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_crit_glow"]
 shader = ExtResource("13_panel_glow_shader")
@@ -103,7 +104,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
 theme_override_font_sizes/font_size = 22
-text = "金币"
+text = "ui.coin"
 vertical_alignment = 1
 
 [node name="CoinLabel" type="Label" parent="TopBar/TopRow/CurrencyRow/CoinPill/CoinContent"]
@@ -116,6 +117,22 @@ theme_override_font_sizes/font_size = 23
 text = "0"
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="CoinSupplyButton" type="Button" parent="TopBar/TopRow/CurrencyRow/CoinPill/CoinContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 28)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.86, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "+"
+script = ExtResource("6_cut")
+fill_color = Color(0.035, 0.095, 0.115, 0.82)
+border_color = Color(0.42, 0.74, 0.82, 0.62)
+hover_fill_color = Color(0.055, 0.135, 0.155, 0.88)
+pressed_fill_color = Color(0.025, 0.070, 0.085, 0.90)
+cut_size = 5.0
+border_width = 0.35
 
 [node name="CurrencySpacer" type="Control" parent="TopBar/TopRow/CurrencyRow"]
 layout_mode = 2
@@ -153,7 +170,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
 theme_override_font_sizes/font_size = 22
-text = "钻石"
+text = "ui.diamond"
 vertical_alignment = 1
 
 [node name="DiamondLabel" type="Label" parent="TopBar/TopRow/CurrencyRow/DiamondPill/DiamondContent"]
@@ -166,6 +183,22 @@ theme_override_font_sizes/font_size = 23
 text = "0"
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="DiamondSupplyButton" type="Button" parent="TopBar/TopRow/CurrencyRow/DiamondPill/DiamondContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 28)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.86, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "+"
+script = ExtResource("6_cut")
+fill_color = Color(0.035, 0.095, 0.115, 0.82)
+border_color = Color(0.42, 0.74, 0.82, 0.62)
+hover_fill_color = Color(0.055, 0.135, 0.155, 0.88)
+pressed_fill_color = Color(0.025, 0.070, 0.085, 0.90)
+cut_size = 5.0
+border_width = 0.35
 
 [node name="BottomPanel" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -241,7 +274,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.58, 0.12, 1)
 theme_override_font_sizes/font_size = 23
-text = "暴击"
+text = "upgrade.crit"
 horizontal_alignment = 1
 
 [node name="Level" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content"]
@@ -257,7 +290,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.88, 0.93, 1, 1)
 theme_override_font_sizes/font_size = 18
-text = "当前值  5%"
+text = "ui.current_value"
 horizontal_alignment = 1
 
 [node name="ValueCostSpacer" type="Control" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content"]
@@ -285,7 +318,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
 theme_override_font_sizes/font_size = 16
-text = "升级"
+text = "ui.upgrade"
 horizontal_alignment = 1
 
 [node name="PriceRow" type="HBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/CritButton/Content/Cost/CostStack"]
@@ -313,6 +346,21 @@ text = "50"
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 mouse_filter = 2
+
+[node name="FrameSkin" type="NinePatchRect" parent="BottomPanel/MenuStack/UpgradeRow/CritButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("14_upgrade_frame")
+patch_margin_left = 128
+patch_margin_top = 128
+patch_margin_right = 128
+patch_margin_bottom = 128
+draw_center = false
 
 [node name="AttackButton" type="Button" parent="BottomPanel/MenuStack/UpgradeRow"]
 unique_name_in_owner = true
@@ -364,7 +412,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.28, 0.82, 1, 1)
 theme_override_font_sizes/font_size = 23
-text = "攻击"
+text = "upgrade.attack"
 horizontal_alignment = 1
 
 [node name="Level" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content"]
@@ -380,7 +428,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.88, 0.93, 1, 1)
 theme_override_font_sizes/font_size = 18
-text = "当前值  1.00"
+text = "ui.current_value"
 horizontal_alignment = 1
 
 [node name="ValueCostSpacer" type="Control" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content"]
@@ -408,7 +456,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
 theme_override_font_sizes/font_size = 16
-text = "升级"
+text = "ui.upgrade"
 horizontal_alignment = 1
 
 [node name="PriceRow" type="HBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton/Content/Cost/CostStack"]
@@ -436,6 +484,21 @@ text = "50"
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 mouse_filter = 2
+
+[node name="FrameSkin" type="NinePatchRect" parent="BottomPanel/MenuStack/UpgradeRow/AttackButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("14_upgrade_frame")
+patch_margin_left = 128
+patch_margin_top = 128
+patch_margin_right = 128
+patch_margin_bottom = 128
+draw_center = false
 
 [node name="HpButton" type="Button" parent="BottomPanel/MenuStack/UpgradeRow"]
 unique_name_in_owner = true
@@ -487,7 +550,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.44, 1, 0.34, 1)
 theme_override_font_sizes/font_size = 23
-text = "血量"
+text = "upgrade.hp"
 horizontal_alignment = 1
 
 [node name="Level" type="Label" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content"]
@@ -503,7 +566,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.88, 0.93, 1, 1)
 theme_override_font_sizes/font_size = 18
-text = "当前值  52"
+text = "ui.current_value"
 horizontal_alignment = 1
 
 [node name="ValueCostSpacer" type="Control" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content"]
@@ -531,7 +594,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
 theme_override_font_sizes/font_size = 16
-text = "升级"
+text = "ui.upgrade"
 horizontal_alignment = 1
 
 [node name="PriceRow" type="HBoxContainer" parent="BottomPanel/MenuStack/UpgradeRow/HpButton/Content/Cost/CostStack"]
@@ -560,6 +623,21 @@ custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 mouse_filter = 2
 
+[node name="FrameSkin" type="NinePatchRect" parent="BottomPanel/MenuStack/UpgradeRow/HpButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("14_upgrade_frame")
+patch_margin_left = 128
+patch_margin_top = 128
+patch_margin_right = 128
+patch_margin_bottom = 128
+draw_center = false
+
 [node name="StartButton" type="Button" parent="BottomPanel/MenuStack"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 96)
@@ -568,7 +646,7 @@ theme_override_colors/font_color = Color(0.16, 0.10, 0.02, 1)
 theme_override_colors/font_hover_color = Color(0.12, 0.07, 0.01, 1)
 theme_override_colors/font_pressed_color = Color(0.08, 0.04, 0.0, 1)
 theme_override_font_sizes/font_size = 34
-text = "开始挑战"
+text = "ui.start_level"
 script = ExtResource("6_cut")
 fill_color = Color(0.16, 0.10, 0.02, 0.98)
 border_color = Color(1, 0.78, 0.12, 0.96)
@@ -631,7 +709,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
 theme_override_font_sizes/font_size = 27
-text = "更换陀螺"
+text = "ui.change_spinner"
 vertical_alignment = 1
 
 [node name="RuneButton" type="Button" parent="BottomPanel/MenuStack/SecondaryRow"]
@@ -672,5 +750,5 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
 theme_override_font_sizes/font_size = 27
-text = "符文装配"
+text = "ui.rune_loadout"
 vertical_alignment = 1

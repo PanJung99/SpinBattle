@@ -1,0 +1,254 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/SupplyRewardPanel.gd" id="1_panel"]
+[ext_resource type="Script" path="res://scripts/ui/CutCornerPanel.gd" id="2_cut_panel"]
+[ext_resource type="Script" path="res://scripts/ui/CutCornerButton.gd" id="3_cut_button"]
+
+[node name="SupplyRewardPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_panel")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -174.0
+offset_right = 330.0
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_cut_panel")
+fill_color = Color(0.025, 0.065, 0.085, 0.94)
+border_color = Color(0.22, 0.72, 1, 0.88)
+cut_size = 14.0
+content_margin_left = 24.0
+content_margin_top = 22.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+
+[node name="CloseButton" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 46)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 286.0
+offset_top = -198.0
+offset_right = 336.0
+offset_bottom = -152.0
+theme_override_font_sizes/font_size = 25
+text = "×"
+script = ExtResource("3_cut_button")
+fill_color = Color(0.025, 0.055, 0.075, 0.86)
+border_color = Color(0.30, 0.82, 1, 0.86)
+cut_size = 8.0
+
+[node name="Root" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Panel/Root"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "金币补给"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Panel/Root"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "免费每 4 小时恢复；广告每日各 5 次"
+horizontal_alignment = 1
+
+[node name="TierRow" type="HBoxContainer" parent="Panel/Root"]
+custom_minimum_size = Vector2(0, 216)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="FreeButton" type="Button" parent="Panel/Root/TierRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(186, 210)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = ""
+script = ExtResource("3_cut_button")
+fill_color = Color(0.055, 0.145, 0.185, 0.92)
+border_color = Color(0.28, 0.88, 1, 0.92)
+cut_size = 10.0
+
+[node name="Content" type="VBoxContainer" parent="Panel/Root/TierRow/FreeButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="FreeIcon" type="TextureRect" parent="Panel/Root/TierRow/FreeButton/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FreeTitleLabel" type="Label" parent="Panel/Root/TierRow/FreeButton/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "免费领取"
+horizontal_alignment = 1
+
+[node name="FreeDetailLabel" type="Label" parent="Panel/Root/TierRow/FreeButton/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "+0 金币"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="NormalAdButton" type="Button" parent="Panel/Root/TierRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(186, 210)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = ""
+script = ExtResource("3_cut_button")
+fill_color = Color(0.105, 0.095, 0.035, 0.92)
+border_color = Color(1, 0.78, 0.16, 0.92)
+cut_size = 10.0
+
+[node name="Content" type="VBoxContainer" parent="Panel/Root/TierRow/NormalAdButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="NormalAdIcon" type="TextureRect" parent="Panel/Root/TierRow/NormalAdButton/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NormalAdTitleLabel" type="Label" parent="Panel/Root/TierRow/NormalAdButton/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_font_sizes/font_size = 22
+text = "普通奖励"
+horizontal_alignment = 1
+
+[node name="NormalAdDetailLabel" type="Label" parent="Panel/Root/TierRow/NormalAdButton/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.90, 0.48, 1)
+theme_override_font_sizes/font_size = 18
+text = "+0 金币"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PremiumAdButton" type="Button" parent="Panel/Root/TierRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(186, 210)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = ""
+script = ExtResource("3_cut_button")
+fill_color = Color(0.135, 0.055, 0.135, 0.92)
+border_color = Color(0.95, 0.45, 1, 0.92)
+cut_size = 10.0
+
+[node name="Content" type="VBoxContainer" parent="Panel/Root/TierRow/PremiumAdButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="PremiumAdIcon" type="TextureRect" parent="Panel/Root/TierRow/PremiumAdButton/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PremiumAdTitleLabel" type="Label" parent="Panel/Root/TierRow/PremiumAdButton/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.62, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "高级奖励"
+horizontal_alignment = 1
+
+[node name="PremiumAdDetailLabel" type="Label" parent="Panel/Root/TierRow/PremiumAdButton/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.78, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "+0 金币"
+horizontal_alignment = 1
+autowrap_mode = 2

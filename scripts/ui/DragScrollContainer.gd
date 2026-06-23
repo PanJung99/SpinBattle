@@ -8,25 +8,22 @@ var _last_position := Vector2.ZERO
 
 
 func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		_dragging = event.pressed
-		_drag_moved = false
-		_last_position = event.position
+	var pointer := InputManager.get_primary_pointer_event(event)
+	if pointer.is_empty():
 		return
 
-	if event is InputEventScreenTouch:
-		_dragging = event.pressed
-		_drag_moved = false
-		_last_position = event.position
-		return
-
-	if not _dragging:
-		return
-
-	if event is InputEventMouseMotion:
-		_apply_drag(event.position)
-	elif event is InputEventScreenDrag:
-		_apply_drag(event.position)
+	match str(pointer["type"]):
+		InputManager.POINTER_PRESS:
+			_dragging = true
+			_drag_moved = false
+			_last_position = pointer["position"]
+		InputManager.POINTER_RELEASE:
+			_dragging = false
+			_drag_moved = false
+			_last_position = pointer["position"]
+		InputManager.POINTER_MOVE:
+			if _dragging:
+				_apply_drag(pointer["position"])
 
 
 func _apply_drag(position: Vector2) -> void:

@@ -27,9 +27,9 @@ func _draw() -> void:
 
 func configure(can_claim: bool, minutes: int) -> void:
 	if can_claim:
-		text = "可领取挂机收益 %d分钟" % minutes
+		text = tr("offline.entry_claim") % minutes
 	else:
-		text = "挂机收益"
+		text = tr("offline.reward")
 
 
 func _flatten_theme() -> void:

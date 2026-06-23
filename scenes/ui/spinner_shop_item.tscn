@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://scripts/ui/CutCornerButton.gd" id="3_cut_button"]
 
 [node name="SpinnerShopItem" type="PanelContainer"]
-custom_minimum_size = Vector2(0, 132)
+custom_minimum_size = Vector2(0, 166)
 mouse_filter = 1
 script = ExtResource("1_item")
 border_color = Color(0.22, 0.72, 1, 0.52)
@@ -46,6 +46,15 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.78, 0.86, 0.92, 1)
 theme_override_font_sizes/font_size = 16
 text = "描述"
+autowrap_mode = 2
+
+[node name="SkillLabel" type="Label" parent="Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.52, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "被动：无"
 autowrap_mode = 2
 
 [node name="StatLabel" type="Label" parent="Row/Info"]

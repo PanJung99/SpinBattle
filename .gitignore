@@ -36,3 +36,4 @@ Thumbs.db
 *.log
 debug_console.txt
 crash*.txt
+/tmp/

@@ -6,8 +6,11 @@ signal select_requested(spinner_id: String)
 @onready var preview: TextureRect = %Preview
 @onready var name_label: Label = %NameLabel
 @onready var desc_label: Label = %DescLabel
+@onready var skill_label: Label = %SkillLabel
 @onready var stat_label: Label = %StatLabel
 @onready var action_button: Button = %ActionButton
+
+const ACTION_DRAG_CANCEL_DISTANCE := 12.0
 
 var spinner_id: String = ""
 var unlock: Dictionary = {}
@@ -24,6 +27,7 @@ var action_mode: String = "select"
 
 func _ready() -> void:
 	_apply_content_margins()
+	InputManager.bind_button_activation(action_button, Callable(self, "_on_action_pressed"), ACTION_DRAG_CANCEL_DISTANCE)
 
 
 func _draw() -> void:
@@ -55,24 +59,21 @@ func configure(new_spinner_id: String, def: Dictionary, is_owned: bool, is_selec
 		preview.texture = ResourceLoader.load(image_path) as Texture2D
 	else:
 		preview.texture = null
-	name_label.text = str(def.get("name", spinner_id))
-	desc_label.text = str(def.get("description", ""))
-	stat_label.text = "速度 %.0f  攻击 %.2f  血量 %.0f" % [
+	name_label.text = _localized(def, "name_key")
+	desc_label.text = _localized(def, "description_key")
+	skill_label.text = _build_skill_text(def)
+	stat_label.text = tr("ui.stat_line") % [
 		float(def.get("power", 0.0)),
 		float(def.get("attack", 1.0)),
 		float(def.get("hp", 0.0))
 	]
 
-	if action_button.pressed.is_connected(_on_action_pressed):
-		action_button.pressed.disconnect(_on_action_pressed)
-	action_button.pressed.connect(_on_action_pressed)
-
 	if is_selected:
-		action_button.text = "使用中"
+		action_button.text = tr("ui.equipped")
 		action_button.disabled = true
 		action_mode = "none"
 	elif is_owned:
-		action_button.text = "装备"
+		action_button.text = tr("ui.equip")
 		action_button.disabled = false
 		action_mode = "select"
 	else:
@@ -81,15 +82,44 @@ func configure(new_spinner_id: String, def: Dictionary, is_owned: bool, is_selec
 		var count: int = int(unlock.get("count", 1))
 		match unlock_type:
 			"diamond":
-				action_button.text = "%d 钻石\n解锁" % cost
+				action_button.text = "%d %s\n%s" % [cost, tr("ui.diamond"), tr("ui.unlock")]
 				action_button.disabled = current_diamonds < cost
 			"ad":
-				action_button.text = "广告解锁\n%d/%d" % [ad_progress, count]
+				action_button.text = "%s\n%d/%d" % [tr("ui.ad_unlock"), ad_progress, count]
 				action_button.disabled = false
 			_:
-				action_button.text = "%d 金币\n购买" % cost
+				action_button.text = "%d %s\n%s" % [cost, tr("ui.coin"), tr("ui.buy")]
 				action_button.disabled = current_coins < cost
 		action_mode = "unlock"
+
+
+func _build_skill_text(def: Dictionary) -> String:
+	var lines := PackedStringArray()
+	var passive_name: String = _localized(def, "passive_name_key")
+	var passive_description: String = _localized(def, "passive_description_key")
+	if not passive_name.is_empty():
+		var passive_suffix: String = ""
+		if not passive_description.is_empty():
+			passive_suffix = " - %s" % passive_description
+		lines.append("%s：%s%s" % [tr("ui.passive"), passive_name, passive_suffix])
+
+	var active_name: String = _localized(def, "active_name_key")
+	var active_description: String = _localized(def, "active_description_key")
+	if not active_name.is_empty():
+		var active_suffix: String = ""
+		if not active_description.is_empty():
+			active_suffix = " - %s" % active_description
+		lines.append("%s：%s%s" % [tr("ui.active"), active_name, active_suffix])
+	return "\n".join(lines)
+
+
+func _localized(def: Dictionary, key_field: String) -> String:
+	var key := str(def.get(key_field, ""))
+	if not key.is_empty():
+		var translated := tr(key)
+		if translated != key:
+			return translated
+	return ""
 
 
 func _on_action_pressed() -> void:

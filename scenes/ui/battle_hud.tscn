@@ -33,17 +33,55 @@ offset_top = 24.0
 offset_right = -24.0
 offset_bottom = 82.0
 grow_horizontal = 0
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.72, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 24
 text = "II"
 script = ExtResource("2_cut_button")
-cut_size = 8.0
+fill_color = Color(0.025, 0.065, 0.085, 0.78)
+border_color = Color(0.22, 0.72, 1, 0.9)
+hover_fill_color = Color(0.035, 0.085, 0.11, 0.88)
+pressed_fill_color = Color(0.02, 0.05, 0.065, 0.94)
+cut_size = 10.0
+border_width = 0.55
 
-[node name="HintLabel" type="Label" parent="."]
+[node name="BottomPrompt" type="VBoxContainer" parent="."]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 122)
 layout_mode = 1
-anchor_right = 1.0
-offset_top = 938.0
-offset_bottom = 982.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -310.0
+offset_top = 934.0
+offset_right = 310.0
+offset_bottom = 1056.0
 grow_horizontal = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SkillButton" type="Button" parent="BottomPrompt"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(228, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9, 0.98, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.68, 0.75, 0.78)
+theme_override_font_sizes/font_size = 24
+text = "星裂"
+script = ExtResource("2_cut_button")
+fill_color = Color(0.025, 0.075, 0.095, 0.84)
+border_color = Color(0.28, 0.88, 1, 0.92)
+hover_fill_color = Color(0.035, 0.12, 0.15, 0.92)
+pressed_fill_color = Color(0.02, 0.06, 0.08, 0.96)
+cut_size = 10.0
+border_width = 0.55
+
+[node name="HintLabel" type="Label" parent="BottomPrompt"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9, 0.95, 1, 0.86)
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
@@ -52,72 +90,110 @@ vertical_alignment = 1
 [node name="PausePanel" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(500, 330)
+custom_minimum_size = Vector2(560, 344)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -165.0
-offset_right = 250.0
-offset_bottom = 165.0
+offset_left = -280.0
+offset_top = -172.0
+offset_right = 280.0
+offset_bottom = 172.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_cut_panel")
+fill_color = Color(0.025, 0.065, 0.085, 0.82)
+border_color = Color(0.22, 0.72, 1, 0.92)
+cut_size = 14.0
+border_width = 0.55
+content_margin_left = 10.0
+content_margin_top = 14.0
+content_margin_right = 10.0
+content_margin_bottom = 14.0
 
 [node name="PauseBox" type="VBoxContainer" parent="PausePanel"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="PauseTitle" type="Label" parent="PausePanel/PauseBox"]
+custom_minimum_size = Vector2(0, 78)
 layout_mode = 2
-theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 44
 text = "暂停"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ContinueButton" type="Button" parent="PausePanel/PauseBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 64)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.72, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 27
 text = "继续"
 script = ExtResource("2_cut_button")
-cut_size = 8.0
+fill_color = Color(0.025, 0.065, 0.085, 0.78)
+border_color = Color(0.22, 0.72, 1, 0.9)
+hover_fill_color = Color(0.035, 0.085, 0.11, 0.88)
+pressed_fill_color = Color(0.02, 0.05, 0.065, 0.94)
+cut_size = 10.0
+border_width = 0.55
 
 [node name="RestartButton" type="Button" parent="PausePanel/PauseBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 64)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.72, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 27
 text = "重新开始"
 script = ExtResource("2_cut_button")
-cut_size = 8.0
+fill_color = Color(0.025, 0.065, 0.085, 0.78)
+border_color = Color(0.22, 0.72, 1, 0.9)
+hover_fill_color = Color(0.035, 0.085, 0.11, 0.88)
+pressed_fill_color = Color(0.02, 0.05, 0.065, 0.94)
+cut_size = 10.0
+border_width = 0.55
 
 [node name="PauseMenuButton" type="Button" parent="PausePanel/PauseBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 64)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.72, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 27
 text = "主菜单"
 script = ExtResource("2_cut_button")
-cut_size = 8.0
+fill_color = Color(0.025, 0.065, 0.085, 0.78)
+border_color = Color(0.22, 0.72, 1, 0.9)
+hover_fill_color = Color(0.035, 0.085, 0.11, 0.88)
+pressed_fill_color = Color(0.02, 0.05, 0.065, 0.94)
+cut_size = 10.0
+border_width = 0.55
 
 [node name="ResultPanel" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(500, 260)
+custom_minimum_size = Vector2(620, 260)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.0
+offset_left = -310.0
 offset_top = -130.0
-offset_right = 250.0
+offset_right = 310.0
 offset_bottom = 130.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -136,20 +212,30 @@ horizontal_alignment = 1
 
 [node name="ResultButtons" type="HBoxContainer" parent="ResultPanel/ResultBox"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 12
 alignment = 1
 
 [node name="ResultPrimaryButton" type="Button" parent="ResultPanel/ResultBox/ResultButtons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(210, 72)
+custom_minimum_size = Vector2(150, 72)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 script = ExtResource("2_cut_button")
 cut_size = 8.0
 
+[node name="ResultAdButton" type="Button" parent="ResultPanel/ResultBox/ResultButtons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(220, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "看广告复活"
+script = ExtResource("2_cut_button")
+cut_size = 8.0
+
 [node name="ResultMenuButton" type="Button" parent="ResultPanel/ResultBox/ResultButtons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(210, 72)
+custom_minimum_size = Vector2(150, 72)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "主菜单"
