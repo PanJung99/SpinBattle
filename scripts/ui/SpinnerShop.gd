@@ -23,22 +23,18 @@ var owned_ids: Array[String] = []
 var selected_id: String = ""
 var current_coins: int = 0
 var current_diamonds: int = 0
-var ad_unlock_progress: Dictionary = {}
-var show_ad_entries := true
 
 
 func _ready() -> void:
 	InputManager.bind_button_activation(close_button, Callable(self, "_on_close_pressed"))
 
 
-func configure(new_spinner_defs: Dictionary, new_owned_ids: Array[String], new_selected_id: String, coins: int, diamonds: int, new_ad_unlock_progress: Dictionary, new_show_ad_entries: bool = true) -> void:
+func configure(new_spinner_defs: Dictionary, new_owned_ids: Array[String], new_selected_id: String, coins: int, diamonds: int) -> void:
 	spinner_defs = new_spinner_defs
 	owned_ids = new_owned_ids
 	selected_id = new_selected_id
 	current_coins = coins
 	current_diamonds = diamonds
-	ad_unlock_progress = new_ad_unlock_progress
-	show_ad_entries = new_show_ad_entries
 	_render()
 
 
@@ -52,7 +48,7 @@ func _render() -> void:
 		var def: Dictionary = spinner_defs[spinner_id]
 		var item: Control = SHOP_ITEM_SCENE.instantiate()
 		item_list.add_child(item)
-		item.call("configure", spinner_id, def, owned_ids.has(spinner_id), selected_id == spinner_id, current_coins, current_diamonds, int(ad_unlock_progress.get(spinner_id, 0)))
+		item.call("configure", spinner_id, def, owned_ids.has(spinner_id), selected_id == spinner_id, current_coins, current_diamonds)
 		item.connect("unlock_requested", _on_unlock_pressed)
 		item.connect("select_requested", _on_select_pressed)
 
@@ -63,9 +59,6 @@ func _get_player_spinner_ids() -> Array[String]:
 		var spinner_id: String = str(key)
 		var def: Dictionary = spinner_defs[spinner_id]
 		if bool(def.get("shop_enabled", false)):
-			var unlock: Dictionary = def.get("unlock", {})
-			if not show_ad_entries and str(unlock.get("type", "")) == "ad":
-				continue
 			ids.append(spinner_id)
 	ids.sort_custom(func(a: String, b: String) -> bool:
 		var index_a: int = SPINNER_DISPLAY_ORDER.find(a)

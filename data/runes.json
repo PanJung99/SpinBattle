@@ -17,7 +17,7 @@
     "description_key": "rune.speed_epic.desc",
     "quality": "史诗",
     "quality_key": "quality.epic",
-    "unlock": {"type": "ad", "count": 1},
+    "unlock": {"type": "diamond", "cost": 80},
     "effects": {"speed_multiplier": 0.16},
     "color": "#56e4ff"
   },
@@ -39,7 +39,7 @@
     "description_key": "rune.attack_epic.desc",
     "quality": "史诗",
     "quality_key": "quality.epic",
-    "unlock": {"type": "ad", "count": 1},
+    "unlock": {"type": "diamond", "cost": 80},
     "effects": {"attack_multiplier": 0.20},
     "color": "#ff8a8a"
   },
@@ -61,7 +61,7 @@
     "description_key": "rune.hp_epic.desc",
     "quality": "史诗",
     "quality_key": "quality.epic",
-    "unlock": {"type": "ad", "count": 1},
+    "unlock": {"type": "diamond", "cost": 80},
     "effects": {"hp_multiplier": 0.25},
     "color": "#8dff9f"
   },
@@ -83,7 +83,7 @@
     "description_key": "rune.heavy_epic.desc",
     "quality": "史诗",
     "quality_key": "quality.epic",
-    "unlock": {"type": "ad", "count": 1},
+    "unlock": {"type": "diamond", "cost": 80},
     "effects": {"mass_multiplier": 0.25},
     "color": "#ffe58a"
   },
@@ -105,7 +105,7 @@
     "description_key": "rune.tough_epic.desc",
     "quality": "史诗",
     "quality_key": "quality.epic",
-    "unlock": {"type": "ad", "count": 1},
+    "unlock": {"type": "diamond", "cost": 80},
     "effects": {"damage_reduction": 0.16},
     "color": "#d6e6f7"
   },
@@ -127,7 +127,7 @@
     "description_key": "rune.light_epic.desc",
     "quality": "史诗",
     "quality_key": "quality.epic",
-    "unlock": {"type": "ad", "count": 1},
+    "unlock": {"type": "diamond", "cost": 80},
     "effects": {"speed_multiplier": 0.16, "mass_multiplier": -0.16},
     "color": "#c0ecff"
   },
@@ -138,7 +138,7 @@
     "description_key": "rune.rekindle.desc",
     "quality": "机制",
     "quality_key": "quality.mechanic",
-    "unlock": {"type": "ad", "count": 1},
+    "unlock": {"type": "diamond", "cost": 80},
     "effects": {"revive_charges": 1},
     "color": "#ff8a2a"
   },
@@ -149,7 +149,7 @@
     "description_key": "rune.duel.desc",
     "quality": "机制",
     "quality_key": "quality.mechanic",
-    "unlock": {"type": "ad", "count": 1},
+    "unlock": {"type": "diamond", "cost": 80},
     "effects": {"duel_attack_multiplier": 0.25},
     "color": "#ffdf4d"
   },
@@ -160,7 +160,7 @@
     "description_key": "rune.shield.desc",
     "quality": "机制",
     "quality_key": "quality.mechanic",
-    "unlock": {"type": "ad", "count": 1},
+    "unlock": {"type": "diamond", "cost": 80},
     "effects": {"shield_charges": 1},
     "color": "#58f0ff"
   }

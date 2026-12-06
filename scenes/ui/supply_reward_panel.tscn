@@ -29,9 +29,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -330.0
+offset_left = -240.0
 offset_top = -174.0
-offset_right = 330.0
+offset_right = 240.0
 offset_bottom = 174.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -53,9 +53,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 286.0
+offset_left = 196.0
 offset_top = -198.0
-offset_right = 336.0
+offset_right = 246.0
 offset_bottom = -152.0
 theme_override_font_sizes/font_size = 25
 text = "×"
@@ -82,7 +82,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.86, 1, 1)
 theme_override_font_sizes/font_size = 20
-text = "免费每 4 小时恢复；广告每日各 5 次"
+text = "免费次数每 4 小时恢复，最多存储 2 次"
 horizontal_alignment = 1
 
 [node name="TierRow" type="HBoxContainer" parent="Panel/Root"]
@@ -140,114 +140,6 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.72, 0.92, 1, 1)
-theme_override_font_sizes/font_size = 18
-text = "+0 金币"
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="NormalAdButton" type="Button" parent="Panel/Root/TierRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(186, 210)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 22
-text = ""
-script = ExtResource("3_cut_button")
-fill_color = Color(0.105, 0.095, 0.035, 0.92)
-border_color = Color(1, 0.78, 0.16, 0.92)
-cut_size = 10.0
-
-[node name="Content" type="VBoxContainer" parent="Panel/Root/TierRow/NormalAdButton"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 8.0
-offset_right = -12.0
-offset_bottom = -10.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="NormalAdIcon" type="TextureRect" parent="Panel/Root/TierRow/NormalAdButton/Content"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 76)
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="NormalAdTitleLabel" type="Label" parent="Panel/Root/TierRow/NormalAdButton/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
-theme_override_font_sizes/font_size = 22
-text = "普通奖励"
-horizontal_alignment = 1
-
-[node name="NormalAdDetailLabel" type="Label" parent="Panel/Root/TierRow/NormalAdButton/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.90, 0.48, 1)
-theme_override_font_sizes/font_size = 18
-text = "+0 金币"
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="PremiumAdButton" type="Button" parent="Panel/Root/TierRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(186, 210)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 22
-text = ""
-script = ExtResource("3_cut_button")
-fill_color = Color(0.135, 0.055, 0.135, 0.92)
-border_color = Color(0.95, 0.45, 1, 0.92)
-cut_size = 10.0
-
-[node name="Content" type="VBoxContainer" parent="Panel/Root/TierRow/PremiumAdButton"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 8.0
-offset_right = -12.0
-offset_bottom = -10.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="PremiumAdIcon" type="TextureRect" parent="Panel/Root/TierRow/PremiumAdButton/Content"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 76)
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="PremiumAdTitleLabel" type="Label" parent="Panel/Root/TierRow/PremiumAdButton/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.62, 1, 1)
-theme_override_font_sizes/font_size = 22
-text = "高级奖励"
-horizontal_alignment = 1
-
-[node name="PremiumAdDetailLabel" type="Label" parent="Panel/Root/TierRow/PremiumAdButton/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.78, 1, 1)
 theme_override_font_sizes/font_size = 18
 text = "+0 金币"
 horizontal_alignment = 1

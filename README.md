@@ -6,6 +6,8 @@
 
 ## 游戏预览
 
+以下截图来自早期版本；当前版本已移除广告入口，原广告解锁内容改为钻石购买。
+
 | 主界面与属性升级 | 符文装配 |
 | :---: | :---: |
 | <img src="docs/images/main-menu.png" alt="主界面与属性升级" width="280" /> | <img src="docs/images/runes.png" alt="符文装配界面" width="280" /> |
@@ -22,7 +24,6 @@
 - 场地缺口、不同形状的竞技场、加速与减速区域、道具及障碍物。
 - 陀螺商店、离线收益、补给奖励和本地存档。
 - 战斗特效、音效、中英文切换，以及鼠标和触摸输入支持。
-- 模拟激励广告流程，未接入真实广告平台。
 
 ## 本地运行
 
@@ -43,7 +44,7 @@
 | `project.godot` | Godot 项目入口与全局配置 |
 | `scenes/` | 主场景、UI 和调试场景 |
 | `scripts/game/` | 战斗、经济、关卡规则、输入和渲染逻辑 |
-| `scripts/managers/` | 存档、音频、输入、语言和模拟广告单例 |
+| `scripts/managers/` | 存档、音频、输入和语言单例 |
 | `scripts/ui/`、`scripts/effects/` | 界面逻辑与战斗特效 |
 | `data/` | 关卡、陀螺、符文和音频事件配置 |
 | `assets/` | 游戏运行使用的图片、音频和 Shader |
@@ -57,8 +58,6 @@
 - [关卡配置索引](docs/level_design.md)
 - [陀螺技能与被动设计](docs/spinner_passives.md)
 - [早期 V0.1 功能规划](doc/v0.1/功能清单.md)：用于记录最初设想，不代表当前功能范围。
-
-广告统一通过 `scripts/managers/AdManager.gd` 实现。目前为本地模拟广告，普通和高级广告默认分别倒计时 10 秒、30 秒，不涉及真实广告请求。
 
 本地存档由 `SaveManager` 写入 Godot 的 `user://save_data.json`，不随仓库分发。
 

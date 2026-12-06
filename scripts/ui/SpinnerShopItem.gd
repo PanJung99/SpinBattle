@@ -51,7 +51,7 @@ func _get_cut_corner_points(rect_size: Vector2) -> PackedVector2Array:
 	])
 
 
-func configure(new_spinner_id: String, def: Dictionary, is_owned: bool, is_selected: bool, current_coins: int, current_diamonds: int, ad_progress: int) -> void:
+func configure(new_spinner_id: String, def: Dictionary, is_owned: bool, is_selected: bool, current_coins: int, current_diamonds: int) -> void:
 	spinner_id = new_spinner_id
 	unlock = def.get("unlock", {"type": "coin", "cost": int(def.get("price", 0))})
 	var image_path: String = str(def.get("image_path", ""))
@@ -79,14 +79,10 @@ func configure(new_spinner_id: String, def: Dictionary, is_owned: bool, is_selec
 	else:
 		var unlock_type: String = str(unlock.get("type", "coin"))
 		var cost: int = int(unlock.get("cost", 0))
-		var count: int = int(unlock.get("count", 1))
 		match unlock_type:
 			"diamond":
 				action_button.text = "%d %s\n%s" % [cost, tr("ui.diamond"), tr("ui.unlock")]
 				action_button.disabled = current_diamonds < cost
-			"ad":
-				action_button.text = "%s\n%d/%d" % [tr("ui.ad_unlock"), ad_progress, count]
-				action_button.disabled = false
 			_:
 				action_button.text = "%d %s\n%s" % [cost, tr("ui.coin"), tr("ui.buy")]
 				action_button.disabled = current_coins < cost

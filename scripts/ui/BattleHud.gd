@@ -5,7 +5,6 @@ signal resume_requested
 signal restart_requested
 signal menu_requested
 signal result_primary_requested
-signal result_ad_requested
 signal skill_requested
 
 @onready var level_label: Label = %LevelLabel
@@ -16,7 +15,6 @@ signal skill_requested
 @onready var result_panel: PanelContainer = %ResultPanel
 @onready var result_label: Label = %ResultLabel
 @onready var result_primary_button: Button = %ResultPrimaryButton
-@onready var result_ad_button: Button = %ResultAdButton
 
 
 func _ready() -> void:
@@ -26,7 +24,6 @@ func _ready() -> void:
 	InputManager.bind_button_activation(%PauseMenuButton, menu_requested.emit)
 	InputManager.bind_button_activation(%ResultMenuButton, menu_requested.emit)
 	InputManager.bind_button_activation(result_primary_button, result_primary_requested.emit)
-	InputManager.bind_button_activation(result_ad_button, result_ad_requested.emit)
 	InputManager.bind_button_activation(skill_button, skill_requested.emit)
 	hide_pause()
 	hide_result()
@@ -67,15 +64,12 @@ func hide_pause() -> void:
 	pause_panel.visible = false
 
 
-func show_result(text: String, primary_text: String, ad_text: String = "") -> void:
+func show_result(text: String, primary_text: String) -> void:
 	result_label.text = text
 	result_primary_button.text = primary_text
-	result_ad_button.visible = not ad_text.is_empty()
-	result_ad_button.text = ad_text
 	result_panel.visible = true
 	set_hint("")
 
 
 func hide_result() -> void:
-	result_ad_button.visible = false
 	result_panel.visible = false

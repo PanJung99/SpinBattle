@@ -39,7 +39,6 @@ func _create_battle_ui() -> void:
 	battle_root.connect("restart_requested", Callable(battle_controller, "_restart_current_level"))
 	battle_root.connect("menu_requested", Callable(battle_controller, "_show_menu"))
 	battle_root.connect("result_primary_requested", Callable(reward_controller, "_on_result_primary_pressed"))
-	battle_root.connect("result_ad_requested", Callable(reward_controller, "_on_result_ad_requested"))
 	battle_root.connect("skill_requested", Callable(battle_controller, "_on_skill_pressed"))
 
 
@@ -47,7 +46,7 @@ func _create_spinner_shop_ui() -> void:
 	spinner_shop = SPINNER_SHOP_SCENE.instantiate()
 	spinner_shop.visible = false
 	hud_root.add_child(spinner_shop)
-	spinner_shop.call("configure", spinner_defs, owned_spinner_ids, selected_spinner_id, coins, diamonds, spinner_ad_unlock_progress, economy_controller._are_ad_entries_enabled())
+	spinner_shop.call("configure", spinner_defs, owned_spinner_ids, selected_spinner_id, coins, diamonds)
 	spinner_shop.connect("closed", Callable(economy_controller, "_close_spinner_shop"))
 	spinner_shop.connect("unlock_requested", Callable(economy_controller, "_on_spinner_unlock_requested"))
 	spinner_shop.connect("select_requested", Callable(economy_controller, "_on_spinner_select_requested"))
@@ -57,7 +56,7 @@ func _create_rune_panel_ui() -> void:
 	rune_panel = RUNE_PANEL_SCENE.instantiate()
 	rune_panel.visible = false
 	hud_root.add_child(rune_panel)
-	rune_panel.call("configure", rune_defs, owned_rune_ids, equipped_rune_ids, coins, diamonds, economy_controller._are_ad_entries_enabled())
+	rune_panel.call("configure", rune_defs, owned_rune_ids, equipped_rune_ids, coins, diamonds)
 	rune_panel.connect("closed", Callable(economy_controller, "_close_rune_panel"))
 	rune_panel.connect("equip_requested", Callable(economy_controller, "_on_rune_equip_requested"))
 	rune_panel.connect("unequip_requested", Callable(economy_controller, "_on_rune_unequip_requested"))

@@ -77,7 +77,7 @@ func _on_diamond_supply_pressed() -> void:
 	currency_supply_requested.emit("diamond")
 
 
-func configure(coins: int, diamonds: int, current_level: int, upgrade_data: Dictionary, show_ad_entries: bool = true, supply_badges: Dictionary = {}) -> void:
+func configure(coins: int, diamonds: int, current_level: int, upgrade_data: Dictionary, supply_badges: Dictionary = {}) -> void:
 	coin_label.text = str(coins)
 	diamond_label.text = str(diamonds)
 	_update_supply_button(coin_supply_button, bool(supply_badges.get("coin", false)))
@@ -97,13 +97,10 @@ func configure(coins: int, diamonds: int, current_level: int, upgrade_data: Dict
 		if bool(item["can_afford"]):
 			cost_icon.visible = true
 			cost_label.text = str(int(item["cost"]))
-		elif show_ad_entries:
-			cost_icon.visible = false
-			cost_label.text = tr("ui.watch_ad")
 		else:
 			cost_icon.visible = false
 			cost_label.text = tr("ui.coin_not_enough")
-		button.disabled = false
+		button.disabled = not bool(item["can_afford"])
 
 
 func configure_offline_reward(can_claim: bool, minutes: int) -> void:

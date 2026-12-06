@@ -52,7 +52,6 @@ const ARENA_GAP_DASH_COUNT := 8
 const ARENA_GAP_WIDTH_MULTIPLIER := 0.65
 const EDGE_POWER_SCREEN_PADDING := 24.0
 const EDGE_POWER_MIN_DRAG_LENGTH := 72.0
-const PLAYER_AD_REVIVE_HP_RATIO := 0.50
 const COIN_TICK_DELAY_MIN := 0.035
 const COIN_TICK_DELAY_MAX := 0.095
 const COIN_TICK_MAX_COUNT := 12
@@ -94,7 +93,6 @@ var coins := 200
 var diamonds := 80
 var selected_spinner_id := "player_basic"
 var owned_spinner_ids: Array[String] = ["player_basic"]
-var spinner_ad_unlock_progress: Dictionary = {}
 var claimed_milestone_levels: Array[int] = []
 var last_seen_unix_time := 0
 var pending_offline_reward: Dictionary = {}
@@ -110,11 +108,7 @@ var menu_spinner_angle := 0.0
 var last_eliminated_position := Vector2.ZERO
 var pending_result_text := ""
 var pending_result_primary_text := ""
-var battle_ad_revive_used := false
 var battle_loss_reward_granted := false
-var pending_win_double_reward := 0
-var pending_win_double_diamonds := 0
-var pending_win_double_claimed := false
 var drag_tutorial_completed := false
 
 var hud_layer: CanvasLayer

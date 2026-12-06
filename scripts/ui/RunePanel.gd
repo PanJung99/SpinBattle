@@ -18,7 +18,6 @@ var owned_rune_ids: Array[String] = []
 var equipped_rune_ids: Array[String] = []
 var coins := 0
 var diamonds := 0
-var show_ad_entries := true
 var selected_slot_index: int = 0
 
 
@@ -26,13 +25,12 @@ func _ready() -> void:
 	InputManager.bind_button_activation(close_button, Callable(self, "_on_close_pressed"))
 
 
-func configure(new_rune_defs: Dictionary, new_owned_rune_ids: Array[String], new_equipped_rune_ids: Array[String], new_coins: int = 0, new_diamonds: int = 0, new_show_ad_entries: bool = true) -> void:
+func configure(new_rune_defs: Dictionary, new_owned_rune_ids: Array[String], new_equipped_rune_ids: Array[String], new_coins: int = 0, new_diamonds: int = 0) -> void:
 	rune_defs = new_rune_defs
 	owned_rune_ids = new_owned_rune_ids
 	equipped_rune_ids = new_equipped_rune_ids
 	coins = new_coins
 	diamonds = new_diamonds
-	show_ad_entries = new_show_ad_entries
 	selected_slot_index = clampi(selected_slot_index, 0, max(0, equipped_rune_ids.size() - 1))
 	_render()
 
@@ -53,9 +51,6 @@ func _render() -> void:
 	for rune_key: Variant in rune_defs.keys():
 		var rune_id := str(rune_key)
 		var rune: Dictionary = rune_defs.get(rune_id, {})
-		var unlock: Dictionary = rune.get("unlock", {})
-		if not show_ad_entries and str(unlock.get("type", "")) == "ad":
-			continue
 		var item: Control = RUNE_ITEM_SCENE.instantiate()
 		rune_list.add_child(item)
 		var is_owned := owned_rune_ids.has(rune_id)
@@ -92,8 +87,6 @@ func _can_unlock_rune(rune: Dictionary) -> bool:
 			return coins >= int(unlock.get("cost", 0))
 		"diamond":
 			return diamonds >= int(unlock.get("cost", 0))
-		"ad":
-			return true
 	return true
 
 

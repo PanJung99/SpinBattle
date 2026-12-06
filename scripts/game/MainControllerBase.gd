@@ -109,8 +109,6 @@ var EDGE_POWER_SCREEN_PADDING:
 	get: return main.EDGE_POWER_SCREEN_PADDING
 var EDGE_POWER_MIN_DRAG_LENGTH:
 	get: return main.EDGE_POWER_MIN_DRAG_LENGTH
-var PLAYER_AD_REVIVE_HP_RATIO:
-	get: return main.PLAYER_AD_REVIVE_HP_RATIO
 var COIN_TICK_DELAY_MIN:
 	get: return main.COIN_TICK_DELAY_MIN
 var COIN_TICK_DELAY_MAX:
@@ -198,9 +196,6 @@ var selected_spinner_id:
 var owned_spinner_ids:
 	get: return main.owned_spinner_ids
 	set(value): main.owned_spinner_ids = value
-var spinner_ad_unlock_progress:
-	get: return main.spinner_ad_unlock_progress
-	set(value): main.spinner_ad_unlock_progress = value
 var claimed_milestone_levels:
 	get: return main.claimed_milestone_levels
 	set(value): main.claimed_milestone_levels = value
@@ -234,21 +229,9 @@ var pending_result_text:
 var pending_result_primary_text:
 	get: return main.pending_result_primary_text
 	set(value): main.pending_result_primary_text = value
-var battle_ad_revive_used:
-	get: return main.battle_ad_revive_used
-	set(value): main.battle_ad_revive_used = value
 var battle_loss_reward_granted:
 	get: return main.battle_loss_reward_granted
 	set(value): main.battle_loss_reward_granted = value
-var pending_win_double_reward:
-	get: return main.pending_win_double_reward
-	set(value): main.pending_win_double_reward = value
-var pending_win_double_diamonds:
-	get: return main.pending_win_double_diamonds
-	set(value): main.pending_win_double_diamonds = value
-var pending_win_double_claimed:
-	get: return main.pending_win_double_claimed
-	set(value): main.pending_win_double_claimed = value
 var drag_tutorial_completed:
 	get: return main.drag_tutorial_completed
 	set(value): main.drag_tutorial_completed = value

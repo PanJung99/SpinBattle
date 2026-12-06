@@ -223,16 +223,6 @@ theme_override_font_sizes/font_size = 26
 script = ExtResource("2_cut_button")
 cut_size = 8.0
 
-[node name="ResultAdButton" type="Button" parent="ResultPanel/ResultBox/ResultButtons"]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(220, 72)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "看广告复活"
-script = ExtResource("2_cut_button")
-cut_size = 8.0
-
 [node name="ResultMenuButton" type="Button" parent="ResultPanel/ResultBox/ResultButtons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 72)

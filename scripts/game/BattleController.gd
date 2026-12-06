@@ -121,11 +121,7 @@ func _start_level(level: int) -> void:
 	shadow_pierce_used = false
 	pending_result_text = ""
 	pending_result_primary_text = ""
-	battle_ad_revive_used = false
 	battle_loss_reward_granted = false
-	pending_win_double_reward = 0
-	pending_win_double_diamonds = 0
-	pending_win_double_claimed = false
 	_reset_star_split_skill()
 	_reset_active_skill()
 	reward_burst_effect.call("clear")

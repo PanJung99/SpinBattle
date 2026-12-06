@@ -85,9 +85,6 @@ func _get_unlock_text(rune: Dictionary, can_unlock: bool) -> String:
 			if can_unlock:
 				return "%d %s\n%s" % [cost, tr("ui.diamond"), tr("ui.unlock")]
 			return "%s\n%d" % [tr("ui.diamond_not_enough"), cost]
-		"ad":
-			var count: int = int(unlock.get("count", 1))
-			return "%s\n%s" % [tr("ui.watch_ad"), tr("ui.unlock")] if count <= 1 else "%s\n0/%d" % [tr("ui.watch_ad"), count]
 	return tr("ui.unlock")
 
 

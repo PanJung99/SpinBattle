@@ -65,7 +65,7 @@
     "active_description": "下一次发射分裂出 3 个星环分身。",
     "active_description_key": "active.star_split.desc",
     "shop_enabled": true,
-    "unlock": {"type": "ad", "count": 2},
+    "unlock": {"type": "diamond", "cost": 320},
     "hp": 132.0,
     "attack": 2.10,
     "mass": 1.65,
@@ -106,7 +106,7 @@
   "player_shadow": {
     "name": "影袭",
     "name_key": "spinner.player_shadow.name",
-    "description": "广告专享机体，速度和攻击都很激进。",
+    "description": "高速爆发机体，速度和攻击都很激进。",
     "description_key": "spinner.player_shadow.desc",
     "passive_name": "影穿",
     "passive_name_key": "passive.shadow_pierce.name",
