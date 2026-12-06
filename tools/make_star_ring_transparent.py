@@ -1,11 +1,16 @@
+import argparse
 from collections import deque
 from pathlib import Path
 
 from PIL import Image
 
 
-src = Path(r"C:\Users\sucaiji\.codex\generated_images\019e76e1-0603-7322-a574-c5dbe71e12cf\ig_0abbb52db502741a016a1afcdd831481918e18c3bb2dab51a5.png")
-out = Path(r"D:\project\galaxy game\SpinBattle\assets\spinners\spinner_star_ring_generated_v1.png")
+parser = argparse.ArgumentParser(description="Remove the light background from a spinner image.")
+parser.add_argument("input", type=Path, help="Source image path")
+parser.add_argument("output", type=Path, help="Output PNG path")
+args = parser.parse_args()
+src = args.input
+out = args.output
 
 img = Image.open(src).convert("RGBA")
 w, h = img.size
